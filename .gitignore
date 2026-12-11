@@ -1,0 +1,14 @@
+node_modules/
+dist/
+data/
+*.db
+*.db-wal
+*.db-shm
+.env
+preview.png
+test-results/
+playwright-report/
+blob-report/
+.e2e-data/
+coverage/
+.DS_Store

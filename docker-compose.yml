@@ -1,0 +1,16 @@
+services:
+  paper-week:
+    build: .
+    image: paper-week:latest
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      PORT: 3000
+      DATA_DIR: /data
+      SEED_ON_EMPTY: "true"
+    volumes:
+      - paper-week-data:/data
+    restart: unless-stopped
+
+volumes:
+  paper-week-data:
