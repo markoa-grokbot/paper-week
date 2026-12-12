@@ -2,7 +2,7 @@ import { MAX_DAY_ENTRIES, MOODS, WEATHERS } from "../../shared/constants";
 import { fromYmd, MONTHS_LONG, MONTHS_SHORT, WEEKDAYS_LONG, weekMonth } from "../../shared/isoWeek";
 import type { Day, WeekResponse } from "../../shared/types";
 import type { WeekActions } from "../actions";
-import { fmtRange, fmtWeekNumber } from "../format";
+import { fmtRange, fmtWeekNumber, fmtWeekTooltip } from "../format";
 import { EntryLine, NewLine } from "./Lines";
 
 interface Props {
@@ -23,7 +23,7 @@ export function LeftPage({ week, actions, today, flashKey }: Props) {
         </div>
         <div className="head-right">
           <span className="range">{fmtRange(week.startDate, week.endDate)}</span>
-          <span className="wk">{fmtWeekNumber(week.week)}</span>
+          <span className="wk" title={fmtWeekTooltip(week.week)}>{fmtWeekNumber(week.week)}</span>
         </div>
       </header>
       <div className="bands">

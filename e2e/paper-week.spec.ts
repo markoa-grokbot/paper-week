@@ -25,6 +25,7 @@ test.describe("Paper Week spread", () => {
     await openWeek(page, "2026-W50");
     const header = page.getByTestId("left-page").locator("header");
     await expect(header.getByText("W50", { exact: true })).toHaveCount(1);
+    await expect(header.getByText("W50", { exact: true })).toHaveAttribute("title", "ISO week 50");
     await expect(header).toContainText("Dec 7 – 13, 2026");
   });
 
@@ -179,10 +180,12 @@ test.describe("Paper Week spread", () => {
     await requestedWeek;
     await expect(page).toHaveURL(/\/week\/2027-W01$/);
     await expect(header.getByText("W53", { exact: true })).toHaveCount(1);
+    await expect(header.getByText("W53", { exact: true })).toHaveAttribute("title", "ISO week 53");
     await expect(header).toContainText("Dec 28, 2026 – Jan 3, 2027");
     releaseWeek();
     await expect(page.getByTestId("week-label")).toHaveText("2027-W01");
     await expect(header.getByText("W01", { exact: true })).toHaveCount(1);
+    await expect(header.getByText("W01", { exact: true })).toHaveAttribute("title", "ISO week 1");
     await expect(header.getByText("W53", { exact: true })).toHaveCount(0);
     await expect(header).toContainText("Jan 4 – 10, 2027");
 

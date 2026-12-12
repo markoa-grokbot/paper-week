@@ -4,6 +4,10 @@ export function fmtWeekNumber(week: number): string {
   return `W${String(week).padStart(2, "0")}`;
 }
 
+export function fmtWeekTooltip(week: number): string {
+  return `ISO week ${week}`;
+}
+
 export function fmtDay(ymd: string): string {
   const d = fromYmd(ymd);
   return `${MONTHS_SHORT[d.getUTCMonth()]} ${d.getUTCDate()}`;
