@@ -11,6 +11,7 @@ test.describe("Paper Week spread", () => {
     await expect(page.getByTestId("left-page")).toBeVisible();
     await expect(page.getByTestId("right-page")).toBeVisible();
     await expect(page.getByTestId("week-label")).toHaveText(current);
+    await expect(page.getByTestId("left-page").locator("header").getByText(current.slice(5), { exact: true })).toHaveCount(1);
     for (let d = 0; d < 7; d++) await expect(page.getByTestId(`day-${d}`)).toBeVisible();
     await expect(page.getByTestId("day-6").locator(".band-wd")).toHaveText("Sun");
     await expect(page.getByLabel("Priority 1", { exact: true })).toHaveValue("Publish launch post");
@@ -18,6 +19,13 @@ test.describe("Paper Week spread", () => {
     await expect(page.getByTestId("quote")).not.toBeEmpty();
     await expect(page.getByTestId("mini-calendar").locator("tr.is-active")).toHaveCount(1);
     await expect(page.getByTestId("carry-count")).toBeVisible();
+  });
+
+  test("shows one compact week label beside the displayed date range", async ({ page }) => {
+    await openWeek(page, "2026-W50");
+    const header = page.getByTestId("left-page").locator("header");
+    await expect(header.getByText("W50", { exact: true })).toHaveCount(1);
+    await expect(header).toContainText("Dec 7 – 13, 2026");
   });
 
   test("day entries persist across reloads, including checks and deletes", async ({ page }) => {
@@ -156,9 +164,27 @@ test.describe("Paper Week spread", () => {
     await expect(page.getByTestId("week-label")).toHaveText(currentIsoWeek());
 
     await openWeek(page, "2026-W53");
+    const header = page.getByTestId("left-page").locator("header");
+    await expect(header.getByText("W53", { exact: true })).toHaveCount(1);
+    await expect(header).toContainText("Dec 28, 2026 – Jan 3, 2027");
     await expect(page.getByTestId("day-6")).toHaveAttribute("data-date", "2027-01-03");
+    let releaseWeek!: () => void;
+    const pendingWeek = new Promise<void>((resolve) => { releaseWeek = resolve; });
+    await page.route("**/api/weeks/2027-W01", async (route) => {
+      await pendingWeek;
+      await route.continue();
+    });
+    const requestedWeek = page.waitForRequest("**/api/weeks/2027-W01");
     await page.getByRole("button", { name: "Next week" }).click();
+    await requestedWeek;
+    await expect(page).toHaveURL(/\/week\/2027-W01$/);
+    await expect(header.getByText("W53", { exact: true })).toHaveCount(1);
+    await expect(header).toContainText("Dec 28, 2026 – Jan 3, 2027");
+    releaseWeek();
     await expect(page.getByTestId("week-label")).toHaveText("2027-W01");
+    await expect(header.getByText("W01", { exact: true })).toHaveCount(1);
+    await expect(header.getByText("W53", { exact: true })).toHaveCount(0);
+    await expect(header).toContainText("Jan 4 – 10, 2027");
 
     await page.getByLabel("Go to week 2027-W03", { exact: true }).click();
     await expect(page.getByTestId("week-label")).toHaveText("2027-W03");

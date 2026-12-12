@@ -1,5 +1,9 @@
 import { fromYmd, MONTHS_SHORT } from "../shared/isoWeek";
 
+export function fmtWeekNumber(week: number): string {
+  return `W${String(week).padStart(2, "0")}`;
+}
+
 export function fmtDay(ymd: string): string {
   const d = fromYmd(ymd);
   return `${MONTHS_SHORT[d.getUTCMonth()]} ${d.getUTCDate()}`;

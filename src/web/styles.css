@@ -181,10 +181,10 @@ kbd {
 }
 .month { font: 400 30px/1 var(--serif); letter-spacing: 0.01em; }
 .year { margin-left: 8px; font: 12px var(--mono); color: var(--ink-soft); }
-.head-right { display: flex; align-items: flex-end; gap: 12px; }
-.range { font: 11px var(--mono); color: var(--ink-soft); padding-bottom: 3px; }
-.wk { font: 600 11px var(--mono); letter-spacing: 0.1em; color: var(--ink-soft); }
-.wk-num { margin-left: 1px; font: 400 26px/1 var(--serif); letter-spacing: 0; color: var(--ink); }
+.page-left .page-head { flex-wrap: wrap; }
+.head-right { display: flex; align-items: baseline; gap: 8px; }
+.range, .wk { font: 11px var(--mono); color: var(--ink-soft); padding-bottom: 3px; }
+.wk { white-space: nowrap; }
 
 /* ---------- left page: day bands ---------- */
 .bands { display: flex; flex-direction: column; flex: 1; }
