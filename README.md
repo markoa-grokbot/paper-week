@@ -59,7 +59,7 @@ npm run check                    # all of the above, in order
 
 ### CI
 
-The GitHub Actions workflow lives at [`ci/github-actions-ci.yml`](ci/github-actions-ci.yml). It runs typecheck, unit/API tests, build, Playwright E2E and a Docker build + container smoke test. To turn it on, move it to `.github/workflows/ci.yml`. The bot account that pushed this repo can't write workflow files.
+The GitHub Actions workflow lives at [`.github/workflows/ci.yml`](.github/workflows/ci.yml). It runs typecheck, unit/API tests, build, Playwright E2E and a Docker build + container smoke test.
 
 E2E tests boot the real production server against a fresh, seeded database in `.e2e-data/`. Set `PW_CHANNEL=chrome` to use an installed Google Chrome instead of Playwright's Chromium. `npm run screenshot` saves `preview.png`.
 
